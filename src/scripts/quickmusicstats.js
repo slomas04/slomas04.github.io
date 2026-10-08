@@ -18,7 +18,7 @@ Date.prototype.isDstObserved = function () {
 }
 
 async function getTopRelease (mode) {
-    const dataURL = `https://media.slom.fish/musicdata/top${mode}s_1month.json`
+    const dataURL = `https://media.slom.fish/musicdata/top${mode}s_1week.json`
     const records = combDuplicateEntries(
         await ( await fetch(dataURL) ).json(), `top${mode}s`
     );
@@ -33,16 +33,16 @@ async function getTopRelease (mode) {
 async function getAggData(){
     const dataURL = `https://media.slom.fish/musicdata/aggregated.json`
     const records = await ( await fetch(dataURL) ).json();
-    const monthly = records["1month"];
+    const weekly = records["1week"];
 
-    e_total_listens.textContent = monthly[`total_listens`];
-    e_avg_per_day.textContent = monthly[`avg_per_day`];
-    e_unique_artists.textContent = monthly[`unique_artists`];
-    e_unique_albums.textContent = monthly[`unique_albums`];
+    e_total_listens.textContent = weekly[`total_listens`];
+    e_avg_per_day.textContent = weekly[`avg_per_day`];
+    e_unique_artists.textContent = weekly[`unique_artists`];
+    e_unique_albums.textContent = weekly[`unique_albums`];
 
     const bst = (new Date()).isDstObserved();
     e_busiest_hour_tz.textContent = (bst) ? "(bst)" : "(gmt)";
-    const indexOfBusiest = monthly["listen_hours"].reduce((iMax, x, i, arr) => x > arr[iMax] ? i : iMax, 0);
+    const indexOfBusiest = weekly["listen_hours"].reduce((iMax, x, i, arr) => x > arr[iMax] ? i : iMax, 0);
     var busiest = indexOfBusiest + ((bst) ? 1 : 0);
     if (busiest == 24) busiest = 0;
     console.log(busiest)

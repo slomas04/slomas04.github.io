@@ -122,6 +122,6 @@ async function doRender(btns, canvas, elem){
 
 Chart.defaults.color = "#d8d8d0";
 
-doRender(albumBtns, albumCanvas, albumBtns[0]);
-doRender(artistBtns, artistCanvas, artistBtns[0]);
-doRender(trackBtns, trackCanvas, trackBtns[0]);
+doRender(albumBtns, albumCanvas, albumBtns[1]);
+doRender(artistBtns, artistCanvas, artistBtns[1]);
+doRender(trackBtns, trackCanvas, trackBtns[1]);
